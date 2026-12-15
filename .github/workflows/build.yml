@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build on ${{ matrix.os }}
+    name: Build ${{ matrix.artifact }} on ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -39,6 +39,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Install Linux system dependencies
         if: runner.os == 'Linux'
         run: |
@@ -47,9 +52,6 @@ jobs:
             build-essential curl wget file libssl-dev \
             libgtk-3-dev libayatana-appindicator3-dev \
             librsvg2-dev patchelf libwebkit2gtk-4.1-dev rpm
-
-      - name: Verify preinstalled Node.js
-        run: node --version && npm --version
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
@@ -62,16 +64,56 @@ jobs:
       - name: Install frontend dependencies
         run: npm install
 
-      - name: Generate platform icons
+      - name: Generate Kong application icons
         run: npx tauri icon src-tauri/icons/kong.svg --output src-tauri/icons
 
-      - name: Build installers
+      - name: Build platform installers
         run: npm run tauri:build
 
-      - name: Upload installers
+      - name: Verify installer outputs
+        shell: bash
+        run: |
+          echo "Checking expected installer files..."
+          find src-tauri/target/release/bundle -type f \\( -name '*.exe' -o -name '*.deb' -o -name '*.rpm' -o -name '*.dmg' \\) -print
+          test -n "$(find src-tauri/target/release/bundle -type f \\( -name '*.exe' -o -name '*.deb' -o -name '*.rpm' -o -name '*.dmg' \\) -print -quit)"
+
+      - name: Upload platform installers
         uses: actions/upload-artifact@v4
         with:
           name: kong-ide-${{ matrix.artifact }}
           path: ${{ matrix.files }}
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download all platform installers
+        uses: actions/download-artifact@v4
+        with:
+          pattern: kong-ide-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256 checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          find release-assets -maxdepth 1 -type f -print
+          test -n "$(find release-assets -maxdepth 1 -type f -print -quit)"
+          cd release-assets
+          sha256sum * > SHA256SUMS
+
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" release-assets/* \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "Kong IDE ${GITHUB_REF_NAME}" \
+            --generate-notes
