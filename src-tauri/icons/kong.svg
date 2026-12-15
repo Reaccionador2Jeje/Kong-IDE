@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe477"/>
+      <stop offset="1" stop-color="#c58a12"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#30351d"/>
+      <stop offset="1" stop-color="#14170f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#11130e"/>
+  <rect x="18" y="18" width="476" height="476" rx="100" fill="url(#leaf)" stroke="#51451f" stroke-width="8"/>
+  <path d="M352 92c-10 42-43 65-81 83-46 22-88 53-91 112-2 43 21 80 62 101 43 22 99 12 131-24 34-39 37-91 8-130-19-26-49-41-78-42 27-19 50-50 49-100z" fill="url(#gold)" stroke="#f9d75c" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M180 145c-32 12-53 38-59 73 28-9 53-27 69-52" fill="#8da34a" stroke="#c1d16c" stroke-width="7" stroke-linecap="round"/>
+  <path d="M137 330c28-34 58-52 91-58M137 330v-78M137 330h78" fill="none" stroke="#f7edc5" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="364" cy="371" r="13" fill="#f4c943"/>
+</svg>
