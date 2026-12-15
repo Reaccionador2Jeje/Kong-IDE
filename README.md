@@ -52,7 +52,7 @@ Every push to `main` runs the packaging workflow. To publish a versioned build, 
 
 ## Project status
 
-Kong IDE is in early development. The first milestone establishes the branded desktop shell, source icon and cross-platform packaging pipeline. The editor, real terminal backend, OpenCode runtime integration, project management, debugging, Git tools, extension system and complete manual are subsequent milestones.
+Kong IDE is in early development. Version 0.2.0 adds Monaco Editor, native project-folder selection, a recursive workspace explorer, multi-file tabs, file creation, refresh, dirty-state tracking and saving with Ctrl/Cmd + S. The integrated terminal, OpenCode runtime, debugging, Git tools and extension system remain subsequent milestones.
 
 ## License
 
