@@ -66,6 +66,7 @@ export default function App() {
     try {
       const selected = await open({ directory: true, multiple: false, title: "Open a Kong IDE project" });
       if (!selected || Array.isArray(selected)) return;
+      if (documents.some(doc => doc.dirty) && !window.confirm("You have unsaved files. Discard those changes and open another project?")) return;
       setBusy(true);
       const canonicalPath = await invoke<string>("set_workspace", { path: selected });
       setWorkspacePath(canonicalPath);
@@ -81,7 +82,7 @@ export default function App() {
     } finally {
       setBusy(false);
     }
-  }, []);
+  }, [documents]);
 
   const openFile = useCallback(async (path: string) => {
     const existing = documents.find(doc => doc.path === path);
