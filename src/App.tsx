@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Editor from "@monaco-editor/react";
+import Editor, { loader } from "@monaco-editor/react";
+import * as monaco from "monaco-editor";
+
+loader.config({ monaco });
 import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
 import {
@@ -264,7 +267,20 @@ export default function App() {
                 height="100%"
                 path={activeDocument.path}
                 language={languageFor(activeDocument.path)}
-                theme="vs-dark"
+                theme="kong-dark"
+                beforeMount={editorMonaco => editorMonaco.editor.defineTheme("kong-dark", {
+                  base: "vs-dark", inherit: true, rules: [],
+                  colors: {
+                    "editor.background": "#171812",
+                    "editor.foreground": "#e8e6d8",
+                    "editorLineNumber.foreground": "#666756",
+                    "editorLineNumber.activeForeground": "#f4c943",
+                    "editorCursor.foreground": "#f4c943",
+                    "editor.selectionBackground": "#71602766",
+                    "editor.lineHighlightBackground": "#ffffff08",
+                    "editorIndentGuide.background": "#ffffff10"
+                  }
+                })}
                 value={activeDocument.content}
                 onChange={updateActiveDocument}
                 options={{
