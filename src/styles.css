@@ -8,3 +8,43 @@
 .editor-view{flex:1;min-height:100px;background:#171812;display:flex;flex-direction:column}.breadcrumbs{height:34px;display:flex;align-items:center;gap:8px;padding:0 18px;color:#8f907e;font-size:10px}.breadcrumbs b{color:#e5e2d4;font-weight:500}.code-area{display:flex;flex:1;min-height:0;padding:8px 0;font:12px/1.8 'DM Mono',monospace}.line-numbers{width:48px;flex:none;display:flex;flex-direction:column;text-align:right;padding-right:13px;color:#666756;user-select:none}.code-area textarea{flex:1;resize:none;outline:none;border:0;background:transparent;color:#d9d8ca;font:inherit;line-height:1.8;padding:0 15px;white-space:pre;tab-size:2}.opencode-view{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;max-width:650px;align-self:center}.opencode-icon{width:62px;height:62px;border:1px solid #75622a;background:#2a2718;border-radius:18px;display:grid;place-items:center;color:var(--yellow);margin-bottom:22px}.opencode-view h1{font-size:30px;margin:13px 0;color:#f1efdf}.opencode-view h1 span{color:var(--yellow)}.opencode-view p{color:#9b9c8a;font-size:12px;line-height:1.9;max-width:500px}.integration-status{margin:15px 0 22px;padding:9px 13px;border:1px solid #39382b;border-radius:5px;color:#c6c3af;font:10px 'DM Mono',monospace;display:flex;align-items:center;gap:9px}
 .terminal-panel{height:190px;flex:none;border-top:1px solid var(--line);background:#12130f;display:flex;flex-direction:column}.terminal-heading{height:38px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;border-bottom:1px solid #25261d}.terminal-tab{height:38px;padding:0 10px;background:transparent;color:#777866;font:9px 'DM Mono',monospace;letter-spacing:1px}.terminal-tab.active{color:var(--yellow);border-bottom:1px solid var(--yellow)}.terminal-body{padding:12px 16px;font:10px/2 'DM Mono',monospace;color:#c6c5b6}.prompt{color:#b4c77a}.path{color:#d0b34e}.prompt-symbol{color:#e5c34d}.terminal-input-row{display:flex;align-items:center}.terminal-input-row input{flex:1;background:transparent;border:0;outline:0;color:#eee;font:inherit}.terminal-input-row input::placeholder{color:#555648}.statusbar{height:23px;flex:none;background:#cda52f;color:#1b1a11;display:flex;align-items:center;gap:18px;padding:0 11px;font:9px 'DM Mono',monospace}.statusbar span{display:flex;align-items:center;gap:5px}.statusbar i{width:4px;height:4px;background:#5a4a1b;border-radius:50%}.status-right{margin-left:auto}.status-right b{color:#52652d}
 @media(max-width:1050px){.explorer{width:190px}.hero-decoration{right:0;opacity:.5}.welcome-view{padding-left:5vw}.hero-title{font-size:64px}.feature-card{width:145px}}
+
+
+/* Kong IDE 0.2 — real workspace and Monaco editor */
+.plain-icon{display:grid;place-items:center;background:transparent;color:#777;padding:4px;border-radius:4px}
+.plain-icon:hover{background:#ffffff0c;color:#f4c943}
+.titlebar-center{max-width:min(48vw,520px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.titlebar-center:hover{border-color:#79652c;color:#f4d66e}
+.status-dot.muted{background:#b18c35}
+.explorer-toolbar{display:flex;align-items:center;gap:3px;padding:2px 8px 8px}
+.explorer-toolbar button{display:flex;align-items:center;gap:5px;padding:6px 7px;border-radius:4px;background:#22231a;color:#aaa995;font-size:9px}
+.explorer-toolbar button:hover:not(:disabled){background:#39331b;color:#f4d56a}
+.explorer-toolbar button:disabled{opacity:.35;cursor:not-allowed}
+.explorer-search{margin:0 9px 7px;padding:6px 7px;display:flex;align-items:center;gap:6px;background:#202118;border:1px solid #343528;border-radius:4px;color:#888977}
+.explorer-search input{min-width:0;width:100%;background:transparent;border:0;outline:0;color:#e9e6d7;font:10px 'DM Mono',monospace}
+.explorer-search input::placeholder{color:#777866}
+.file-tree{overflow:auto;flex:1;padding:3px 7px}
+.tree-row{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree-row span{overflow:hidden;text-overflow:ellipsis}
+.tree-row:disabled{opacity:.82;cursor:default}
+.tree-row:disabled:hover{background:transparent;color:#aaa998}
+.empty-tree{padding:16px 10px;color:#777866;font-size:10px;line-height:1.8}
+.editor-view{min-height:0}
+.monaco-wrap{flex:1;min-height:0;overflow:hidden}
+.dirty-indicator{margin-left:auto;color:#e3bc45;font:9px 'DM Mono',monospace}
+.tab-close{display:grid;place-items:center;margin-left:2px;padding:2px;border-radius:3px}
+.tab-close:hover{background:#ffffff18;color:#f4c943}
+.empty-editor{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#999987}
+.empty-editor>svg{color:#d9b33e}
+.empty-editor b{color:#e6e3d5;font-size:14px}
+.empty-editor span{font-size:11px}
+.terminal-body{overflow:auto}
+.output-success,.output-error{display:flex;align-items:center;gap:8px}
+.output-success{color:#b9cb83}
+.output-error{color:#e18b70;white-space:pre-wrap;overflow-wrap:anywhere}
+.terminal-hint{margin-top:7px;color:#666756;font-size:9px}
+.busy-overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#080906a8;backdrop-filter:blur(4px)}
+.busy-card{display:flex;align-items:center;gap:12px;padding:18px 22px;border:1px solid #514522;border-radius:10px;background:#1b1c14;color:#f1edda;font-size:12px;box-shadow:0 20px 70px #0009}
+.spinner{width:17px;height:17px;border:2px solid #554b2c;border-top-color:#f4c943;border-radius:50%;animation:kong-spin .8s linear infinite}
+@keyframes kong-spin{to{transform:rotate(360deg)}}
+@media(max-width:1050px){.explorer{width:215px}.titlebar-center{max-width:36vw}}
