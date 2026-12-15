@@ -46,10 +46,8 @@ jobs:
         shell: bash
         run: |
           VERSION="${RELEASE_TAG#v}"
-          node -e 'const fs=require("fs"); const version=process.env.VERSION; for (const file of ["package.json","src-tauri/tauri.conf.json"]) { const data=JSON.parse(fs.readFileSync(file,"utf8")); data.version=version; fs.writeFileSync(file, JSON.stringify(data,null,2)+"\\n"); }'
+          node -e 'const fs=require("fs"); const version=process.env.RELEASE_TAG.replace(/^v/,""); for (const file of ["package.json","src-tauri/tauri.conf.json"]) { const data=JSON.parse(fs.readFileSync(file,"utf8")); data.version=version; fs.writeFileSync(file, JSON.stringify(data,null,2)+"\\n"); }'
           sed -i -E "s/^version = \"[^\"]+\"/version = \"${VERSION}\"/" src-tauri/Cargo.toml
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
