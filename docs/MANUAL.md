@@ -6,7 +6,7 @@
 
 Kong IDE is a desktop development environment built with Tauri, Rust, React and TypeScript. Its visual identity takes inspiration from bananas, gorillas and tropical jungle imagery.
 
-The project is in early development. This manual distinguishes implemented foundations from planned capabilities so that users are not led to expect unfinished integrations to work.
+Kong IDE 0.2.0 introduces a real local workspace browser and Monaco-based code editor. The project remains in early development; this manual distinguishes working features from planned integrations.
 
 ## 2. Supported installers
 
@@ -63,7 +63,7 @@ Tauri places the generated packages under `src-tauri/target/release/bundle/`. On
 - `.github/workflows/build.yml`: multi-platform packaging workflow.
 - `docs/MANUAL.md`: this manual.
 
-## 6. Current implementation status
+## 6. Opening and editing a project\n\n1. Start Kong IDE and choose **Open project** (or press Ctrl/Cmd + O).\n2. Select a project folder in the native folder picker.\n3. Browse the visible files in Explorer. Hidden folders and generated folders such as `node_modules`, `target` and `dist` are intentionally omitted from the tree.\n4. Select a text file to open it in Monaco Editor.\n5. Edit the file and press Ctrl/Cmd + S or use the Save button. A dot in the editor tab marks unsaved changes.\n6. Use the Explorer refresh button after external file changes.\n\nThe current editor opens UTF-8 text files up to 2 MB. Binary files and larger files are not supported in this milestone. The workspace bridge restricts file reads and writes to the folder selected by the user.\n\n## 7. Current implementation status
 
 ### Available foundation
 
@@ -84,7 +84,7 @@ Tauri places the generated packages under `src-tauri/target/release/bundle/`. On
 
 The OpenCode panel in the current interface is an integration placeholder, not a working agent connection.
 
-## 7. Release process
+## 8. Release process
 
 Push a version tag to start a versioned build:
 
@@ -95,14 +95,14 @@ git push origin v0.1.0
 
 The workflow builds each platform independently and uploads the installers as artifacts. Release publishing and platform signing can be configured as a later release-engineering milestone.
 
-## 8. Troubleshooting
+## 9. Troubleshooting
 
 - **Linux build fails on system libraries:** install the Tauri 2 prerequisites for your distribution and retry.
 - **No installer appears:** inspect the failing platform job in GitHub Actions; the workflow treats missing installer files as an error.
 - **macOS warns about the developer:** the current unsigned build has not been notarized. Signed distribution requires Apple Developer signing credentials and notarization.
 - **OpenCode panel says not connected:** this is expected until the runtime bridge is implemented.
 
-## 9. Roadmap
+## 10. Roadmap
 
 1. Stabilize the desktop shell and installer pipeline.
 2. Implement project/workspace management and a real editor.
