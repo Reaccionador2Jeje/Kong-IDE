@@ -2,15 +2,16 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Editor, { loader } from "@monaco-editor/react";
 import * as monaco from "monaco-editor";
 
-loader.config({ monaco });
 import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
 import {
   Activity, Bot, ChevronDown, ChevronRight, CircleHelp, Code2,
   Command, FileCode2, FilePlus2, Files, Folder, FolderOpen,
-  GitBranch, Keyboard, Layers3, PanelLeftClose, Play, RefreshCw,
+  GitBranch, Keyboard, Layers3, PanelLeftClose, RefreshCw,
   Save, Search, Settings2, Terminal, X, AlertCircle, CheckCircle2
 } from "lucide-react";
+
+loader.config({ monaco });
 
 type WorkspaceTab = "welcome" | "editor" | "opencode";
 type WorkspaceEntry = { name: string; path: string; isDir: boolean; depth: number };
