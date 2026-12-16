@@ -49,12 +49,12 @@ fn git_text(root: &Path, args: &[&str]) -> Result<String, String> {
         let message = String::from_utf8_lossy(&output.stderr).trim().to_string();
         return Err(if message.is_empty() { "Git command failed".into() } else { message });
     }
-    Ok(String::from_utf8_lossy(&output.stdout).trim().to_string())
+    Ok(String::from_utf8_lossy(&output.stdout).to_string())
 }
 
 fn ensure_repo(root: &Path) -> Result<(), String> {
     let inside = git_text(root, &["rev-parse", "--is-inside-work-tree"])?;
-    if inside != "true" { return Err("The opened folder is not inside a Git repository".into()); }
+    if inside.trim() != "true" { return Err("The opened folder is not inside a Git repository".into()); }
     Ok(())
 }
 
@@ -79,12 +79,12 @@ pub fn git_status(state: State<'_, Workspace>) -> Result<GitStatus, String> {
     if !check.status.success() {
         return Ok(GitStatus { available: true, is_repository: false, branch: String::new(), upstream: String::new(), ahead: 0, behind: 0, files: vec![] });
     }
-    let branch = git_text(&root, &["branch", "--show-current"])?;
-    let upstream = git_text(&root, &["rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}"]).unwrap_or_default();
+    let branch = git_text(&root, &["branch", "--show-current"])?.trim().to_string();
+    let upstream = git_text(&root, &["rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}"]).unwrap_or_default().trim().to_string();
     let counts = git_text(&root, &["rev-list", "--left-right", "--count", "HEAD...@{upstream}"]).unwrap_or_default();
     let mut ahead = 0;
     let mut behind = 0;
-    if let Some((left, right)) = counts.split_once('\t') {
+    if let Some((left, right)) = counts.trim().split_once('\t') {
         ahead = left.parse().unwrap_or(0);
         behind = right.parse().unwrap_or(0);
     }
@@ -150,7 +150,7 @@ pub fn git_commit(message: String, state: State<'_, Workspace>) -> Result<String
     if message.is_empty() { return Err("Write a commit message first".into()); }
     if message.len() > 500 { return Err("Commit message must be 500 characters or fewer".into()); }
     git_text(&root, &["commit", "-m", message])?;
-    git_text(&root, &["rev-parse", "--short", "HEAD"])
+    git_text(&root, &["rev-parse", "--short", "HEAD"]).map(|hash| hash.trim().to_string())
 }
 
 #[tauri::command]
@@ -177,7 +177,7 @@ pub fn git_branches(state: State<'_, Workspace>) -> Result<Vec<String>, String> 
     let root = workspace_root(&state)?;
     ensure_repo(&root)?;
     let output = git_text(&root, &["branch", "--format=%(refname:short)"])?;
-    Ok(output.lines().map(str::to_string).collect())
+    Ok(output.lines().map(str::trim).filter(|line| !line.is_empty()).map(str::to_string).collect())
 }
 
 #[tauri::command]
