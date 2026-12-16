@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Editor, { loader } from "@monaco-editor/react";
+import TerminalPanel from "./components/TerminalPanel";
 import * as monaco from "monaco-editor";
 
 import { invoke } from "@tauri-apps/api/core";
@@ -8,7 +9,7 @@ import {
   Activity, Bot, ChevronDown, ChevronRight, CircleHelp, Code2,
   Command, FileCode2, FilePlus2, Files, Folder, FolderOpen,
   GitBranch, Keyboard, Layers3, PanelLeftClose, RefreshCw,
-  Save, Search, Settings2, Terminal, X, AlertCircle, CheckCircle2
+  Save, Search, Settings2, Terminal, X
 } from "lucide-react";
 
 loader.config({ monaco });
@@ -39,7 +40,6 @@ export default function App() {
   const [documents, setDocuments] = useState<OpenDocument[]>([]);
   const [activePath, setActivePath] = useState("");
   const [filter, setFilter] = useState("");
-  const [notice, setNotice] = useState("Ready to build something big.");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -55,7 +55,6 @@ export default function App() {
     try {
       const result = await invoke<WorkspaceEntry[]>("list_workspace_files");
       setEntries(result);
-      setNotice(`Workspace refreshed · ${result.length} items`);
       setError("");
     } catch (cause) {
       setError(String(cause));
@@ -75,7 +74,6 @@ export default function App() {
       const result = await invoke<WorkspaceEntry[]>("list_workspace_files");
       setEntries(result);
       setTab("editor");
-      setNotice(`Opened project · ${canonicalPath}`);
       setError("");
     } catch (cause) {
       setError(String(cause));
@@ -115,7 +113,6 @@ export default function App() {
     try {
       await invoke("write_workspace_file", { path: document.path, contents: document.content });
       setDocuments(current => current.map(doc => doc.path === path ? { ...doc, dirty: false } : doc));
-      setNotice(`Saved · ${path}`);
       setError("");
     } catch (cause) {
       setError(String(cause));
@@ -134,7 +131,6 @@ export default function App() {
       await invoke("write_workspace_file", { path, contents: "" });
       await refreshWorkspace();
       await openFile(path);
-      setNotice(`Created · ${path}`);
       setError("");
     } catch (cause) {
       setError(String(cause));
@@ -191,6 +187,7 @@ export default function App() {
           <button className={showExplorer ? "rail-button active" : "rail-button"} title="Explorer" onClick={() => setShowExplorer(!showExplorer)}><Files/></button>
           <button className="rail-button" title="Search in project" onClick={() => setShowExplorer(true)}><Search/></button>
           <button className="rail-button" title="Source control"><GitBranch/></button>
+          <button className={showTerminal ? "rail-button active" : "rail-button"} title="Local terminal" onClick={() => setShowTerminal(!showTerminal)}><Terminal/></button>
           <button className="rail-button" title="OpenCode" onClick={() => setTab("opencode")}><Bot/></button>
           <div className="rail-spacer"/>
           <button className="rail-button" title="Extensions"><Layers3/></button>
@@ -314,13 +311,7 @@ export default function App() {
             <button className="secondary-button" onClick={() => setTab("welcome")}>Back to workspace</button>
           </div>}
 
-          {showTerminal && <section className="terminal-panel">
-            <div className="terminal-heading"><div><button className="terminal-tab active">OUTPUT</button><button className="terminal-tab">PROBLEMS</button><button className="terminal-tab">TERMINAL · COMING NEXT</button></div><button className="icon-button" onClick={() => setShowTerminal(false)}><X size={15}/></button></div>
-            <div className="terminal-body">
-              {error ? <div className="output-error"><AlertCircle size={14}/>{error}</div> : <div className="output-success"><CheckCircle2 size={14}/>{notice}</div>}
-              <div className="terminal-hint">Kong's real process terminal is planned for the next runtime milestone.</div>
-            </div>
-          </section>}
+          {showTerminal && <TerminalPanel cwd={workspacePath} onClose={() => setShowTerminal(false)} />}
           <footer className="statusbar"><span><GitBranch size={12}/> main</span><span>{error ? "1 issue" : "0 issues"} <i/> {documents.filter(doc => doc.dirty).length} unsaved</span><span className="status-right">{activeDocument ? languageFor(activeDocument.path).toUpperCase() : "KONG JUNGLE"} <b>●</b> UTF-8</span></footer>
         </section>
       </div>

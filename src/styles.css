@@ -48,3 +48,26 @@
 .spinner{width:17px;height:17px;border:2px solid #554b2c;border-top-color:#f4c943;border-radius:50%;animation:kong-spin .8s linear infinite}
 @keyframes kong-spin{to{transform:rotate(360deg)}}
 @media(max-width:1050px){.explorer{width:215px}.titlebar-center{max-width:36vw}}
+
+
+/* Kong local terminal engine */
+.terminal-panel{height:260px;min-height:170px;flex:none;border-top:1px solid var(--line);background:#12130f;display:flex;flex-direction:column}
+.terminal-heading-left,.terminal-heading-actions{display:flex;align-items:center;gap:9px}
+.terminal-section-label{color:var(--yellow);font:9px 'DM Mono',monospace;letter-spacing:1.4px}
+.terminal-connection{width:6px;height:6px;border-radius:50%;background:#8b6e36;display:inline-block}
+.terminal-connection.online{background:#a8c875;box-shadow:0 0 8px #a8c87566}
+.terminal-shell-select{max-width:190px;background:#202118;border:1px solid #393a2c;border-radius:4px;color:#d9d6c7;padding:5px 8px;font:10px 'DM Mono',monospace;outline:none}
+.terminal-shell-select:focus{border-color:#92772d}
+.terminal-local-label{border:1px solid #465331;border-radius:3px;padding:3px 5px;color:#b9cb83;font:8px 'DM Mono',monospace;letter-spacing:1px}
+.terminal-heading-actions button:disabled{opacity:.35;cursor:not-allowed}
+.terminal-xterm-body{position:relative;display:flex;flex:1;min-height:0;overflow:hidden!important;padding:8px 12px 4px}
+.terminal-xterm{width:100%;height:100%;min-height:0}
+.terminal-xterm .xterm{height:100%;padding:0}
+.terminal-xterm .xterm-viewport{overflow-y:auto!important}
+.terminal-xterm .xterm-screen{width:100%!important}
+.terminal-status{position:absolute;left:14px;bottom:8px;color:#d79a78;background:#12130fdd;font:9px 'DM Mono',monospace;pointer-events:none;max-width:85%;overflow-wrap:anywhere}
+.terminal-footer{height:19px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;color:#696a5a;border-top:1px solid #22231b;font:8px 'DM Mono',monospace;white-space:nowrap;overflow:hidden}
+.terminal-footer span{display:flex;align-items:center;gap:5px;overflow:hidden;text-overflow:ellipsis}
+.terminal-footer span:first-child{color:#9eaa75}
+@media(max-height:650px){.terminal-panel{height:210px}}
+@media(max-width:760px){.terminal-shell-select{max-width:125px}.terminal-local-label{display:none}}

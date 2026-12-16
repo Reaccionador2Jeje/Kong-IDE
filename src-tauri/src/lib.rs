@@ -1,3 +1,5 @@
+mod terminal;
+
 use std::{
     fs,
     path::{Component, Path, PathBuf},
@@ -6,6 +8,7 @@ use std::{
 
 use serde::Serialize;
 use tauri::State;
+use terminal::TerminalState;
 
 struct Workspace(Mutex<Option<PathBuf>>);
 
@@ -131,7 +134,19 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(Workspace(Mutex::new(None)))
-        .invoke_handler(tauri::generate_handler![set_workspace, list_workspace_files, read_workspace_file, write_workspace_file])
+        .manage(TerminalState::default())
+        .invoke_handler(tauri::generate_handler![
+            set_workspace,
+            list_workspace_files,
+            read_workspace_file,
+            write_workspace_file,
+            terminal::terminal_profiles,
+            terminal::terminal_start,
+            terminal::terminal_write,
+            terminal::terminal_read,
+            terminal::terminal_resize,
+            terminal::terminal_close
+        ])
         .run(tauri::generate_context!())
         .expect("error while running Kong IDE");
 }
