@@ -27,10 +27,11 @@ Creation returns `id`, `sessionId`, `status`, `expiresAt`, and `workingDirectory
 3. From this directory install dependencies and authenticate with Cloudflare:
    `npm install`
    `npx wrangler login`
-4. Set the secrets (never commit them):
+4. Set the Worker secrets (never commit them):
+   `npx wrangler secret put OPEN_SANDBOX_URL`
    `npx wrangler secret put OPEN_SANDBOX_API_KEY`
    `npx wrangler secret put KONG_API_TOKEN`
-5. Set the non-secret provider URL in `wrangler.jsonc` as a Worker variable, or use a Wrangler environment variable named `OPEN_SANDBOX_URL`. The value is the OpenSandbox server origin, for example `https://sandbox-api.example.com` (without `/v1`).
+   When prompted, enter the HTTPS origin of your OpenSandbox server for `OPEN_SANDBOX_URL`, for example `https://sandbox-api.example.com` (without `/v1`). Although the URL is not a credential, storing it as a secret keeps the deployment setup in one place.
 6. Deploy:
    `npm run deploy`
 
