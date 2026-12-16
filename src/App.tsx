@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Editor, { loader } from "@monaco-editor/react";
 import TerminalPanel from "./components/TerminalPanel";
+import GitPanel from "./components/GitPanel";
 import * as monaco from "monaco-editor";
 
 import { invoke } from "@tauri-apps/api/core";
@@ -14,7 +15,7 @@ import {
 
 loader.config({ monaco });
 
-type WorkspaceTab = "welcome" | "editor" | "opencode";
+type WorkspaceTab = "welcome" | "editor" | "opencode" | "git";
 type WorkspaceEntry = { name: string; path: string; isDir: boolean; depth: number };
 type OpenDocument = { path: string; content: string; dirty: boolean };
 
@@ -186,7 +187,7 @@ export default function App() {
         <nav className="activity-rail">
           <button className={showExplorer ? "rail-button active" : "rail-button"} title="Explorer" onClick={() => setShowExplorer(!showExplorer)}><Files/></button>
           <button className="rail-button" title="Search in project" onClick={() => setShowExplorer(true)}><Search/></button>
-          <button className="rail-button" title="Source control"><GitBranch/></button>
+          <button className={tab === "git" ? "rail-button active" : "rail-button"} title="Source control" onClick={() => setTab("git")}><GitBranch/></button>
           <button className={showTerminal ? "rail-button active" : "rail-button"} title="Local terminal" onClick={() => setShowTerminal(!showTerminal)}><Terminal/></button>
           <button className="rail-button" title="OpenCode" onClick={() => setTab("opencode")}><Bot/></button>
           <div className="rail-spacer"/>
@@ -236,6 +237,7 @@ export default function App() {
               </button>
             ))}
             {tab === "opencode" && <button className="editor-tab active-tab"><Bot size={13}/>OpenCode</button>}
+            {tab === "git" && <button className="editor-tab active-tab"><GitBranch size={13}/>Source Control</button>}
             <div className="tab-spacer"/>
             {activeDocument && <button className="run-button" onClick={() => saveDocument()}><Save size={13}/> Save</button>}
           </div>
@@ -301,6 +303,8 @@ export default function App() {
           </div>}
 
           {tab === "editor" && !activeDocument && <div className="empty-editor"><Code2 size={28}/><b>Choose a file from Explorer</b><span>Open a project and select a source file to start editing.</span><button className="secondary-button" onClick={openWorkspace}><FolderOpen size={14}/> Open project</button></div>}
+
+          {tab === "git" && <GitPanel cwd={workspacePath} />}
 
           {tab === "opencode" && <div className="opencode-view">
             <div className="opencode-icon"><Bot size={28}/></div>
