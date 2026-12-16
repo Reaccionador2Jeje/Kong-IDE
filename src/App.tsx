@@ -9,7 +9,7 @@ import {
   Activity, Bot, ChevronDown, ChevronRight, CircleHelp, Code2,
   Command, FileCode2, FilePlus2, Files, Folder, FolderOpen,
   GitBranch, Keyboard, Layers3, PanelLeftClose, RefreshCw,
-  Save, Search, Settings2, Terminal, X, AlertCircle, CheckCircle2
+  Save, Search, Settings2, Terminal, X
 } from "lucide-react";
 
 loader.config({ monaco });
