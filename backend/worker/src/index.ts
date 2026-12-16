@@ -59,7 +59,7 @@ async function verifySecret(provided: string, expected: string): Promise<boolean
 }
 
 function providerBase(env: Env): string {
-  const base = env.OPEN_SANDBOX_URL.replace(/\\/+$/, "");
+  const base = env.OPEN_SANDBOX_URL.replace(/\/+$/, "");
   return base.endsWith("/v1") ? base : `${base}/v1`;
 }
 
@@ -84,7 +84,7 @@ async function resolveExecd(env: Env, sandboxId: string) {
 
 function dataPlaneUrl(endpoint: string, path: string): string {
   const url = new URL(endpoint);
-  url.pathname = `${url.pathname.replace(/\\/$/, "")}${path}`;
+  url.pathname = `${url.pathname.replace(/\/$/, "")}${path}`;
   return url.toString();
 }
 
@@ -236,7 +236,7 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
 
     const url = new URL(request.url);
-    if (url.pathname === "/health" && request.method === "GET") {
+  url.pathname = `${url.pathname.replace(/\/$/, "")}${path}`;
       return json({
         ok: true,
         service: "kong-ide-backend",
@@ -253,10 +253,10 @@ export default {
 
     try {
       let response: Response;
-      if (url.pathname === "/api/sandboxes" && request.method === "POST") {
+  url.pathname = `${url.pathname.replace(/\/$/, "")}${path}`;
         response = await createSandbox(request, env);
       } else {
-        const match = url.pathname.match(/^\\/api\\/sandboxes\\/([^/]+)(?:\\/(exec))?$/);
+        const match = url.pathname.match(/^\/api\/sandboxes\/([^/]+)(?:\/(exec))?$/);
         if (!match) response = json({ error: "Route not found." }, 404);
         else {
           const sandboxId = decodeURIComponent(match[1]);
