@@ -236,7 +236,7 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
 
     const url = new URL(request.url);
-  url.pathname = `${url.pathname.replace(/\/$/, "")}${path}`;
+    if (url.pathname === "/health" && request.method === "GET") {
       return json({
         ok: true,
         service: "kong-ide-backend",
@@ -253,7 +253,7 @@ export default {
 
     try {
       let response: Response;
-  url.pathname = `${url.pathname.replace(/\/$/, "")}${path}`;
+      if (url.pathname === "/api/sandboxes" && request.method === "POST") {
         response = await createSandbox(request, env);
       } else {
         const match = url.pathname.match(/^\/api\/sandboxes\/([^/]+)(?:\/(exec))?$/);
