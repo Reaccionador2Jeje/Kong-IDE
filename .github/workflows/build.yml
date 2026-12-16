@@ -16,6 +16,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  backend-check:
+    name: Type-check Cloudflare backend
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install backend dependencies
+        working-directory: backend/worker
+        run: npm install
+      - name: Type-check backend
+        working-directory: backend/worker
+        run: npm run check
+
   build:
     name: Build ${{ matrix.artifact }} on ${{ matrix.os }}
     strategy:
@@ -88,7 +105,7 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    needs: build
+    needs: [build, backend-check]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-22.04
     permissions:
