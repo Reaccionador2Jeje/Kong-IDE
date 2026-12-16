@@ -25,10 +25,9 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 function json(data: unknown, status = 200, headers: HeadersInit = {}) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { ...JSON_HEADERS, ...headers },
-  });
+  const responseHeaders = new Headers(JSON_HEADERS);
+  new Headers(headers).forEach((value, key) => responseHeaders.set(key, value));
+  return new Response(JSON.stringify(data), { status, headers: responseHeaders });
 }
 
 function corsHeaders(request: Request): Headers {
@@ -112,7 +111,7 @@ async function createSandbox(request: Request, env: Env): Promise<Response> {
   const body = await readJson(request);
   if (!body) return json({ error: "Expected a JSON object." }, 400);
   const requestedName = typeof body.name === "string" ? body.name.trim().slice(0, 80) : "Kong IDE workspace";
-  const timeout = typeof body.timeoutSeconds === "number"
+  const timeout = typeof body.timeoutSeconds === "number" && Number.isFinite(body.timeoutSeconds)
     ? Math.max(300, Math.min(3600, Math.floor(body.timeoutSeconds)))
     : 1800;
 
@@ -186,7 +185,9 @@ async function executeCommand(request: Request, env: Env, sandboxId: string): Pr
     return json({ error: "A valid sessionId is required." }, 400);
   }
   const cwd = typeof body.cwd === "string" && body.cwd.startsWith("/") ? body.cwd.slice(0, 512) : "/workspace";
-  const timeout = typeof body.timeoutMs === "number" ? Math.max(1000, Math.min(120000, Math.floor(body.timeoutMs))) : 30000;
+  const timeout = typeof body.timeoutMs === "number" && Number.isFinite(body.timeoutMs)
+    ? Math.max(1000, Math.min(120000, Math.floor(body.timeoutMs)))
+    : 30000;
 
   const endpoint = await resolveExecd(env, sandboxId);
   const response = await dataPlaneRequest(endpoint, `/session/${encodeURIComponent(body.sessionId)}/run`, {
