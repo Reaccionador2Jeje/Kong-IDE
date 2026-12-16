@@ -1,4 +1,5 @@
 mod terminal;
+mod git;
 
 use std::{
     fs,
@@ -21,7 +22,7 @@ struct WorkspaceEntry {
     depth: usize,
 }
 
-fn workspace_root(state: &State<'_, Workspace>) -> Result<PathBuf, String> {
+pub(super) fn workspace_root(state: &State<'_, Workspace>) -> Result<PathBuf, String> {
     state.0.lock().map_err(|_| "Workspace lock is unavailable".to_string())?
         .clone()
         .ok_or_else(|| "Open a project folder first".to_string())
@@ -145,7 +146,18 @@ pub fn run() {
             terminal::terminal_write,
             terminal::terminal_read,
             terminal::terminal_resize,
-            terminal::terminal_close
+            terminal::terminal_close,
+            git::git_status,
+            git::git_init,
+            git::git_stage,
+            git::git_unstage,
+            git::git_commit,
+            git::git_push,
+            git::git_pull,
+            git::git_branches,
+            git::git_checkout,
+            git::git_log,
+            git::git_diff
         ])
         .run(tauri::generate_context!())
         .expect("error while running Kong IDE");
