@@ -1,13 +1,11 @@
 use std::{
     collections::HashMap,
     env,
-    fs,
     io::{Read, Write},
     path::{Path, PathBuf},
-    process::Command,
     sync::{
         atomic::{AtomicU32, Ordering},
-        Mutex,
+        Arc, Mutex,
     },
     thread,
 };
@@ -33,7 +31,7 @@ struct TerminalSession {
     master: Mutex<Box<dyn MasterPty + Send>>,
     writer: Mutex<Box<dyn Write + Send>>,
     child: Mutex<Box<dyn Child + Send + Sync>>,
-    output: Mutex<String>,
+    output: Arc<Mutex<String>>,
 }
 
 #[derive(Default)]
@@ -173,8 +171,7 @@ pub fn terminal_start(
     let writer = pair.master.take_writer()
         .map_err(|error| format!("Cannot write to terminal: {error}"))?;
 
-    let output = Mutex::new(String::new());
-    let output_for_reader = std::sync::Arc::new(output);
+    let output_for_reader = Arc::new(Mutex::new(String::new()));
     let reader_output = output_for_reader.clone();
 
     thread::Builder::new().name("kong-terminal-reader".into()).spawn(move || {
@@ -207,8 +204,7 @@ pub fn terminal_start(
         master: Mutex::new(pair.master),
         writer: Mutex::new(writer),
         child: Mutex::new(child),
-        output: std::sync::Arc::try_unwrap(output_for_reader)
-            .map_err(|_| "Terminal output buffer is busy".to_string())?,
+        output: output_for_reader,
     };
     state.sessions.lock().map_err(|_| "Terminal session registry is unavailable".to_string())?
         .insert(id, session);
@@ -261,4 +257,16 @@ pub fn terminal_close(terminal_id: u32, state: State<'_, TerminalState>) -> Resu
         }
     }
     Ok(())
+}
+
+impl Drop for TerminalState {
+    fn drop(&mut self) {
+        if let Ok(sessions) = self.sessions.get_mut() {
+            for (_, session) in sessions.drain() {
+                if let Ok(mut child) = session.child.lock() {
+                    let _ = child.kill();
+                }
+            }
+        }
+    }
 }
