@@ -20,6 +20,8 @@ GitHub Actions builds each package on its native operating-system runner and upl
 - Tauri 2 + Rust
 - React + TypeScript + Vite
 - Kong Design System
+- Cloudflare Workers API backend (`backend/worker`)
+- OpenSandbox Linux execution runtime (open-source, self-hosted)
 - OpenCode agent integration (planned)
 
 ## Run locally
@@ -49,6 +51,12 @@ Every push to `main` runs the packaging workflow. To publish a versioned build, 
 - `kong-ide-windows-setup`
 - `kong-ide-linux-packages`
 - `kong-ide-macos-dmg`
+
+## Remote Linux backend
+
+The initial Cloudflare Worker API lives in `backend/worker`. It connects Kong IDE to an OpenSandbox deployment for isolated Ubuntu 24.04 workspaces, persistent Bash sessions, streamed command output, status checks and cleanup.
+
+**Important:** OpenSandbox is open-source runtime software, not a free hosted compute provider. It must be deployed on reachable cloud infrastructure. The Worker is implemented but is not deployed or connected to the desktop UI yet. See [backend setup](backend/worker/README.md) for deployment and secrets.
 
 ## Project status
 
