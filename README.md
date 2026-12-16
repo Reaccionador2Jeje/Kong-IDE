@@ -21,7 +21,8 @@ GitHub Actions builds each package on its native operating-system runner and upl
 - React + TypeScript + Vite
 - Kong Design System
 - Cloudflare Workers API backend (`backend/worker`)
-- OpenSandbox Linux execution runtime (open-source, self-hosted)
+- Local cross-platform terminal powered by portable-pty and xterm.js
+- Optional Cloudflare Workers API backend (`backend/worker`) for future remote execution
 - OpenCode agent integration (planned)
 
 ## Run locally
@@ -54,13 +55,13 @@ Every push to `main` runs the packaging workflow. To publish a versioned build, 
 
 ## Remote Linux backend
 
-The initial Cloudflare Worker API lives in `backend/worker`. It connects Kong IDE to an OpenSandbox deployment for isolated Ubuntu 24.04 workspaces, persistent Bash sessions, streamed command output, status checks and cleanup.
+Kong IDE's integrated terminal runs locally on the user's machine. It uses a persistent PTY session and xterm.js for interactive input/output, terminal resizing, ANSI colors and shell selection. Windows supports PowerShell, PowerShell 7 (when installed), CMD and WSL (when installed); macOS supports Zsh, Bash and POSIX sh; Linux supports Bash, Zsh, Fish and the user's configured `$SHELL` when available.
 
-**Important:** OpenSandbox is open-source runtime software, not a free hosted compute provider. It must be deployed on reachable cloud infrastructure. The Worker is implemented but is not deployed or connected to the desktop UI yet. See [backend setup](backend/worker/README.md) for deployment and secrets.
+The Cloudflare Worker in `backend/worker` remains an optional future remote-execution gateway. OpenSandbox is self-hosted infrastructure and is not required for the local terminal.
 
 ## Project status
 
-Kong IDE is in early development. Version 0.2.0 adds Monaco Editor, native project-folder selection, a recursive workspace explorer, multi-file tabs, file creation, refresh, dirty-state tracking and saving with Ctrl/Cmd + S. The integrated terminal, OpenCode runtime, debugging, Git tools and extension system remain subsequent milestones.
+Kong IDE is in early development. Version 0.2.0 adds Monaco Editor, native project-folder selection, a recursive workspace explorer, multi-file tabs, file creation, refresh, dirty-state tracking, saving with Ctrl/Cmd + S and a cross-platform local terminal. OpenCode runtime, debugging, Git tools and extension system remain subsequent milestones.
 
 ## License
 
