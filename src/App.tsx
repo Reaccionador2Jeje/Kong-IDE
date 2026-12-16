@@ -40,7 +40,6 @@ export default function App() {
   const [documents, setDocuments] = useState<OpenDocument[]>([]);
   const [activePath, setActivePath] = useState("");
   const [filter, setFilter] = useState("");
-  const [notice, setNotice] = useState("Ready to build something big.");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -56,7 +55,6 @@ export default function App() {
     try {
       const result = await invoke<WorkspaceEntry[]>("list_workspace_files");
       setEntries(result);
-      setNotice(`Workspace refreshed · ${result.length} items`);
       setError("");
     } catch (cause) {
       setError(String(cause));
@@ -76,7 +74,6 @@ export default function App() {
       const result = await invoke<WorkspaceEntry[]>("list_workspace_files");
       setEntries(result);
       setTab("editor");
-      setNotice(`Opened project · ${canonicalPath}`);
       setError("");
     } catch (cause) {
       setError(String(cause));
@@ -116,7 +113,6 @@ export default function App() {
     try {
       await invoke("write_workspace_file", { path: document.path, contents: document.content });
       setDocuments(current => current.map(doc => doc.path === path ? { ...doc, dirty: false } : doc));
-      setNotice(`Saved · ${path}`);
       setError("");
     } catch (cause) {
       setError(String(cause));
@@ -135,7 +131,6 @@ export default function App() {
       await invoke("write_workspace_file", { path, contents: "" });
       await refreshWorkspace();
       await openFile(path);
-      setNotice(`Created · ${path}`);
       setError("");
     } catch (cause) {
       setError(String(cause));
