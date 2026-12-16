@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Editor, { loader } from "@monaco-editor/react";
+import TerminalPanel from "./components/TerminalPanel";
 import * as monaco from "monaco-editor";
 
 import { invoke } from "@tauri-apps/api/core";
@@ -191,6 +192,7 @@ export default function App() {
           <button className={showExplorer ? "rail-button active" : "rail-button"} title="Explorer" onClick={() => setShowExplorer(!showExplorer)}><Files/></button>
           <button className="rail-button" title="Search in project" onClick={() => setShowExplorer(true)}><Search/></button>
           <button className="rail-button" title="Source control"><GitBranch/></button>
+          <button className={showTerminal ? "rail-button active" : "rail-button"} title="Local terminal" onClick={() => setShowTerminal(!showTerminal)}><Terminal/></button>
           <button className="rail-button" title="OpenCode" onClick={() => setTab("opencode")}><Bot/></button>
           <div className="rail-spacer"/>
           <button className="rail-button" title="Extensions"><Layers3/></button>
@@ -314,13 +316,7 @@ export default function App() {
             <button className="secondary-button" onClick={() => setTab("welcome")}>Back to workspace</button>
           </div>}
 
-          {showTerminal && <section className="terminal-panel">
-            <div className="terminal-heading"><div><button className="terminal-tab active">OUTPUT</button><button className="terminal-tab">PROBLEMS</button><button className="terminal-tab">TERMINAL · COMING NEXT</button></div><button className="icon-button" onClick={() => setShowTerminal(false)}><X size={15}/></button></div>
-            <div className="terminal-body">
-              {error ? <div className="output-error"><AlertCircle size={14}/>{error}</div> : <div className="output-success"><CheckCircle2 size={14}/>{notice}</div>}
-              <div className="terminal-hint">Kong's real process terminal is planned for the next runtime milestone.</div>
-            </div>
-          </section>}
+          {showTerminal && <TerminalPanel cwd={workspacePath} onClose={() => setShowTerminal(false)} />}
           <footer className="statusbar"><span><GitBranch size={12}/> main</span><span>{error ? "1 issue" : "0 issues"} <i/> {documents.filter(doc => doc.dirty).length} unsaved</span><span className="status-right">{activeDocument ? languageFor(activeDocument.path).toUpperCase() : "KONG JUNGLE"} <b>●</b> UTF-8</span></footer>
         </section>
       </div>
