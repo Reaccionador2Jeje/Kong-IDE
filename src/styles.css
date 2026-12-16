@@ -71,3 +71,44 @@
 .terminal-footer span:first-child{color:#9eaa75}
 @media(max-height:650px){.terminal-panel{height:210px}}
 @media(max-width:760px){.terminal-shell-select{max-width:125px}.terminal-local-label{display:none}}
+
+
+/* Kong Source Control */
+.git-workbench{flex:1;min-height:0;overflow:auto;background:#171812;color:#e8e6d8;display:flex;flex-direction:column;position:relative}
+.git-topbar{height:48px;flex:none;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font:10px 'DM Mono',monospace;letter-spacing:1.2px;color:#e6d8a1}
+.git-topbar>div,.git-actions{display:flex;align-items:center;gap:10px}
+.git-branch-name{padding:4px 7px;border:1px solid #46402a;border-radius:4px;color:var(--yellow);letter-spacing:0}
+.git-branch-row{height:40px;flex:none;padding:0 18px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);color:#a7a58e}
+.git-branch-row select{max-width:260px;background:#202118;border:1px solid #38392b;border-radius:4px;padding:5px 8px;color:#e8e6d8;font:10px 'DM Mono',monospace}
+.git-branch-row>span{margin-left:auto;color:#b9cb83;font:10px 'DM Mono',monospace}
+.git-commit-box{padding:13px 18px;display:flex;gap:10px;align-items:stretch;border-bottom:1px solid var(--line)}
+.git-commit-box textarea{flex:1;min-width:0;resize:vertical;background:#202118;border:1px solid #38392b;border-radius:5px;padding:9px;color:#e8e6d8;font:11px 'DM Mono',monospace;outline:none}
+.git-commit-box textarea:focus{border-color:#8c762d}
+.git-commit-box .primary-button{align-self:flex-end;white-space:nowrap;padding:9px 12px}
+.git-section{padding:12px 18px;border-bottom:1px solid var(--line)}
+.git-section-heading{display:flex;align-items:center;gap:9px;margin-bottom:9px;color:#aaa995;font:9px 'DM Mono',monospace;letter-spacing:1.1px}
+.git-section-heading>span{min-width:17px;padding:2px 5px;text-align:center;border-radius:9px;background:#343322;color:var(--yellow)}
+.git-section-heading button{margin-left:auto;background:transparent;color:#d5b94e;font:9px 'DM Mono',monospace}
+.git-section-heading button:disabled{opacity:.35;cursor:not-allowed}
+.git-muted{padding:7px 2px;color:#747565;font:10px 'DM Mono',monospace}
+.git-file-row{display:flex;align-items:center;gap:9px;min-height:29px;border-radius:4px;padding:2px 5px}
+.git-file-row:hover{background:#ffffff08}
+.git-file-status{width:15px;text-align:center;color:#d7b64d;font:11px 'DM Mono',monospace}
+.git-file-name{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:transparent;color:#d1cfbd;font:10px 'DM Mono',monospace}
+.git-file-row>button:last-child{display:grid;place-items:center;background:transparent;color:#898a78;padding:4px}
+.git-file-row>button:last-child:hover{color:var(--yellow)}
+.git-commit-row{display:flex;align-items:center;gap:10px;padding:5px 2px;font-size:10px}
+.git-commit-row code{color:#d4b448;font:10px 'DM Mono',monospace}
+.git-commit-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d5d2c0}
+.git-commit-row small{color:#777866;font-size:9px}
+.git-diff-view{margin:12px 18px;border:1px solid #343528;border-radius:5px;overflow:hidden}
+.git-diff-view .git-section-heading{padding:10px 12px;margin:0;border-bottom:1px solid #343528}
+.git-diff-view pre{max-height:320px;overflow:auto;margin:0;padding:12px;background:#11120e;color:#c9c8b7;font:10px/1.6 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.git-message{margin:10px 18px;padding:9px 11px;border:1px solid #475332;border-radius:5px;color:#b9cb83;background:#202719;font:10px 'DM Mono',monospace;overflow-wrap:anywhere}
+.git-message.error{border-color:#70463a;background:#291c18;color:#e6a08a}
+.git-busy{position:sticky;bottom:0;padding:7px 18px;background:#302a17;color:#f4d66d;font:9px 'DM Mono',monospace}
+.git-empty{flex:1;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#8c8d7b;text-align:center;padding:24px}
+.git-empty>svg{color:var(--yellow)}
+.git-empty b{color:#e8e5d5;font-size:13px}
+.git-empty span{color:#929382;font-size:10px}
+.git-empty .primary-button{margin-top:8px}
