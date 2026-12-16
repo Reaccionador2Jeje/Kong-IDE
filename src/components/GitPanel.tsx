@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { ArrowDown, ArrowUp, Check, ChevronDown, CircleAlert, Clock3, GitBranch, GitCommit, GitFork, Plus, RefreshCw, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowUp, CircleAlert, GitBranch, GitCommit, GitFork, Plus, RefreshCw, RotateCcw } from "lucide-react";
 
 type GitFile = { path: string; indexStatus: string; worktreeStatus: string; staged: boolean; untracked: boolean };
 type GitStatus = { available: boolean; isRepository: boolean; branch: string; upstream: string; ahead: number; behind: number; files: GitFile[] };
