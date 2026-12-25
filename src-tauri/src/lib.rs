@@ -1,3 +1,4 @@
+mod tools;
 use std::{
     fs,
     path::{Component, Path, PathBuf},
@@ -106,7 +107,7 @@ fn read_workspace_file(path: String, state: State<'_, Workspace>) -> Result<Stri
 }
 
 #[tauri::command]
-fn write_workspace_file(path: String, contents: String, state: State<'_, Workspace>) -> Result<(), String> {
+fn write_workspace_file(path: String, contents: String, expected_contents: Option<String>, state: State<'_, Workspace>) -> Result<(), String> {
     let root = workspace_root(&state)?;
     let relative = Path::new(&path);
     if relative.as_os_str().is_empty() || relative.is_absolute()
@@ -115,23 +116,55 @@ fn write_workspace_file(path: String, contents: String, state: State<'_, Workspa
 
     let target = root.join(relative);
     let parent = target.parent().ok_or_else(|| "Invalid file path".to_string())?;
+    let mut existing = parent;
+    while !existing.exists() {
+        existing = existing.parent().ok_or("Invalid parent path")?;
+    }
+    if !existing.canonicalize().map_err(|e| e.to_string())?.starts_with(&root) {
+        return Err("The requested path is outside the opened workspace".into());
+    }
     fs::create_dir_all(parent).map_err(|e| format!("Cannot create folder: {e}"))?;
     let canonical_parent = parent.canonicalize().map_err(|e| e.to_string())?;
     if !canonical_parent.starts_with(&root) {
         return Err("The requested path is outside the opened workspace".into());
     }
+    if fs::symlink_metadata(&target).map(|m| m.file_type().is_symlink()).unwrap_or(false) { return Err("Cannot write through a symbolic link".into()); }
     if target.exists() {
         let canonical_target = target.canonicalize().map_err(|e| e.to_string())?;
         if !canonical_target.starts_with(&root) { return Err("The requested file is outside the opened workspace".into()); }
     }
+    if let Some(expected) = expected_contents {
+        let current = fs::read_to_string(&target).map_err(|e| format!("Cannot check current file: {e}"))?;
+        if current != expected { return Err("File changed on disk; close and reopen it before saving".into()); }
+    }
     fs::write(target, contents).map_err(|e| format!("Cannot save file: {e}"))
+}
+
+#[tauri::command]
+fn create_workspace_file(path: String, state: State<'_, Workspace>) -> Result<(), String> {
+    let root = workspace_root(&state)?;
+    let relative = Path::new(&path);
+    if relative.as_os_str().is_empty() || relative.components().any(|c| !matches!(c, Component::Normal(_))) {
+        return Err("Invalid relative file path".into());
+    }
+    let target = root.join(relative);
+    let parent = target.parent().ok_or("Invalid file path")?;
+    let mut existing = parent;
+    while !existing.exists() { existing = existing.parent().ok_or("Invalid parent")?; }
+    if !existing.canonicalize().map_err(|e| e.to_string())?.starts_with(&root) { return Err("Outside workspace".into()); }
+    fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+    if !parent.canonicalize().map_err(|e| e.to_string())?.starts_with(&root) { return Err("Outside workspace".into()); }
+    fs::OpenOptions::new().write(true).create_new(true).open(target).map_err(|e| format!("Cannot create file: {e}"))?;
+    Ok(())
 }
 
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(Workspace(Mutex::new(None)))
-        .invoke_handler(tauri::generate_handler![set_workspace, list_workspace_files, read_workspace_file, write_workspace_file])
+        .manage(tools::Processes::default())
+        .invoke_handler(tauri::generate_handler![set_workspace, list_workspace_files, read_workspace_file, write_workspace_file, create_workspace_file, tools::start_process, tools::poll_process, tools::send_process, tools::close_process, tools::git_action, tools::search_workspace, tools::remote_request])
         .run(tauri::generate_context!())
         .expect("error while running Kong IDE");
 }
+

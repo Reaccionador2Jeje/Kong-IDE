@@ -22,7 +22,7 @@ GitHub Actions builds each package on its native operating-system runner and upl
 - Kong Design System
 - Cloudflare Workers API backend (`backend/worker`)
 - OpenSandbox Linux execution runtime (open-source, self-hosted)
-- OpenCode agent integration (planned)
+- OpenCode CLI integration
 
 ## Run locally
 
@@ -56,12 +56,30 @@ Every push to `main` runs the packaging workflow. To publish a versioned build, 
 
 The initial Cloudflare Worker API lives in `backend/worker`. It connects Kong IDE to an OpenSandbox deployment for isolated Ubuntu 24.04 workspaces, persistent Bash sessions, streamed command output, status checks and cleanup.
 
-**Important:** OpenSandbox is open-source runtime software, not a free hosted compute provider. It must be deployed on reachable cloud infrastructure. The Worker is implemented but is not deployed or connected to the desktop UI yet. See [backend setup](backend/worker/README.md) for deployment and secrets.
+**Important:** OpenSandbox is open-source runtime software, not a free hosted compute provider. It must be deployed on reachable cloud infrastructure. The desktop Remote Linux panel can connect to a privately deployed Worker. A public multi-user deployment is not configured. See [backend setup](backend/worker/README.md) for deployment and secrets.
 
-## Project status
+## Kong IDE 0.3.0 — workspace tools
 
-Kong IDE is in early development. Version 0.2.0 adds Monaco Editor, native project-folder selection, a recursive workspace explorer, multi-file tabs, file creation, refresh, dirty-state tracking and saving with Ctrl/Cmd + S. The integrated terminal, OpenCode runtime, debugging, Git tools and extension system remain subsequent milestones.
+The desktop now includes:
+
+- **Terminal:** multiple native subprocess sessions, persistent local shell, live stdout/stderr, line input, stop/close. Ctrl/Cmd+J toggles the panel. This is pipe-based, not a PTY; interactive full-screen terminal applications and process-tree termination are not supported.
+- **Source control:** status, diff, staged diff, history, branch list/switch/create, stage/unstage, commit, fast-forward pull, push and init. Git must be installed and authenticated separately; no credentials are stored by Kong.
+- **OpenCode:** run a real installed OpenCode CLI agent with optional model and continuation of the last session. Its own provider setup and permission configuration apply. This is a CLI bridge, not a native OpenCode provider or permission UI.
+- **Python debugger:** launch a saved script using Python's pdb, interact with breakpoints and inspect locals/stack, step, next, return and continue. Requires Python 3. Not a generic DAP client.
+- **Task extensions:** load a declarative .kong/tasks.json manifest or paste JSON, review and explicitly launch commands. Example: `[{"name":"Test","program":"npm","args":["test"]}]`. These are task definitions, not VS Code extensions or an extension marketplace.
+- **Project search:** case-insensitive search across visible text files (up to 500 hits) with navigation to matching lines; uses the explorer's file/depth limits.
+- **Editor:** Monaco language workers, diagnostics, persisted font/minimap/wrap preferences, safer exclusive file creation and protection against common symlink escapes.
+- **Remote Linux:** configure the HTTPS Worker endpoint and a private API token; create/status/execute/delete a sandbox and inspect streamed provider output. The token stays in memory. No provider is bundled or deployed by this release. Do not distribute a shared token; per-user auth and ownership isolation are still required for public use.
+
+### Requirements and validation
+
+Install Git, Python 3 and OpenCode separately to use their respective tools. Commands and agents execute with your local user privileges; open trusted projects only. Task manifests never execute automatically. Shell tasks can modify files; refresh and reopen affected editor tabs before saving stale buffers.
+
+Run `npm run build` for TypeScript and Vite verification, and `cargo test --manifest-path src-tauri/Cargo.toml --lib` for native helper tests (generate Tauri icons first). The existing GitHub Actions workflow builds Windows, Linux and macOS installers. A tag is needed for a GitHub Release.
+
+Remaining milestones: full PTY and process-tree lifecycle, generic DAP/LSP, extension SDK/marketplace, native OpenCode provider and permission management, public multi-user remote authentication and actual infrastructure deployment.
 
 ## License
 
 License to be selected by the project maintainers.
+

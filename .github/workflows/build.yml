@@ -92,6 +92,9 @@ jobs:
       - name: Generate Kong application icons
         run: npx tauri icon src-tauri/icons/kong.svg --output src-tauri/icons
 
+      - name: Test Rust workspace and Git helpers
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib
+
       - name: Build platform installers
         run: npm run tauri:build
 
@@ -135,3 +138,4 @@ jobs:
             --repo "${GITHUB_REPOSITORY}" \
             --title "Kong IDE ${GITHUB_REF_NAME}" \
             --generate-notes
+

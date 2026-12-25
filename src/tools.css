@@ -1,0 +1,11 @@
+.kong-tool-panel{flex:1;min-height:0;overflow:auto;padding:18px 22px;background:#171812;color:#e8e6d8;font-size:12px;line-height:1.5}
+.kong-tool-panel h2{font-size:19px;margin:0 0 10px;color:#f4c943}.kong-tool-panel h3{font-size:14px}.kong-tool-panel p{margin:8px 0;color:#b4b3a3}
+.kong-tool-panel label{display:flex;gap:8px;align-items:center;margin:12px 0}.kong-tool-panel label:not(:has(input[type=checkbox])) input{flex:1}
+.kong-tools-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:5px 0}
+.kong-tool-panel button,.kong-console button{background:#27281e;border:1px solid #404035;color:#eee;padding:5px 9px;border-radius:3px;font-size:11px;cursor:pointer}
+.kong-tool-panel button:hover,.kong-console button:hover,.kong-console button.selected{border-color:#d6ad3a;color:#f4c943}.kong-tool-panel button:disabled,.kong-console button:disabled{opacity:.45;cursor:default}
+.kong-tool-panel input,.kong-tool-panel textarea,.kong-console input{min-width:0;background:#11120e;border:1px solid #454537;color:#e8e6d8;padding:7px;font:12px monospace;border-radius:3px}.kong-tools-row input{flex:1}.kong-tool-panel textarea{width:100%;resize:vertical}
+.kong-tool-output,.kong-console-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#11120e;border:1px solid #38392d;padding:9px;color:#ddd;font:12px/1.5 monospace;overflow:auto;max-height:60vh}
+.kong-console{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 10px;overflow:auto}.kong-console[hidden],.kong-tool-panel [hidden]{display:none}.kong-console-output{margin:3px 0;flex:1;min-height:50px;max-height:none}.kong-console .kong-tools-row{flex:none}.kong-error{color:#f98c7c}
+.kong-results{display:flex;flex-direction:column;gap:3px}.kong-results button{text-align:left}.kong-results code,.kong-task code{display:block;color:#b7b6a5;overflow-wrap:anywhere}.kong-task{border-bottom:1px solid #393a30;padding:10px 0}.kong-task button{margin-top:5px}
+.terminal-panel.kong-terminal-expanded{height:clamp(230px,35vh,380px)}.terminal-panel[hidden]{display:none}.kong-tool-host{flex:1;min-height:0;display:flex;flex-direction:column}.kong-tool-host[hidden]{display:none}
