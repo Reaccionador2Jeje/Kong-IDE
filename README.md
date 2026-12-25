@@ -58,11 +58,13 @@ The initial Cloudflare Worker API lives in `backend/worker`. It connects Kong ID
 
 **Important:** OpenSandbox is open-source runtime software, not a free hosted compute provider. It must be deployed on reachable cloud infrastructure. The desktop Remote Linux panel can connect to a privately deployed Worker. A public multi-user deployment is not configured. See [backend setup](backend/worker/README.md) for deployment and secrets.
 
-## Kong IDE 0.3.0 — workspace tools
+## Kong IDE 0.4.0 — workspace and native terminal
 
 The desktop now includes:
 
-- **Terminal:** multiple native subprocess sessions, persistent local shell, live stdout/stderr, line input, stop/close. Ctrl/Cmd+J toggles the panel. This is pipe-based, not a PTY; interactive full-screen terminal applications and process-tree termination are not supported.
+- **Native terminal:** portable-pty and xterm.js provide real pseudoterminal sessions, ANSI output, keyboard input, terminal resizing, bounded scrollback and multiple independent shells. Open the Terminal tab and select + Terminal. Ctrl/Cmd+J toggles the panel. Closing a tab terminates its shell; complete descendant-process cleanup is not guaranteed. The separate Processes tab still handles tasks, OpenCode and pdb.
+- **Workbench:** command palette (Ctrl/Cmd+Shift+P), quick file navigation (Ctrl/Cmd+P), recent projects, save all (Ctrl/Cmd+Shift+S), collapsible file tree, approximate symbol outline and smart run for saved Python, JavaScript, shell and Cargo projects (F5).
+- **File management:** create folders, move/rename files and directories without replacing existing targets, move entries to an in-project recycle folder, and restore through the command palette. Recycled contents reside under .kong-trash; exclude that directory from commits. The operations reject external paths and protected directories; do not use concurrent untrusted file-system mutations.
 - **Source control:** status, diff, staged diff, history, branch list/switch/create, stage/unstage, commit, fast-forward pull, push and init. Git must be installed and authenticated separately; no credentials are stored by Kong.
 - **OpenCode:** run a real installed OpenCode CLI agent with optional model and continuation of the last session. Its own provider setup and permission configuration apply. This is a CLI bridge, not a native OpenCode provider or permission UI.
 - **Python debugger:** launch a saved script using Python's pdb, interact with breakpoints and inspect locals/stack, step, next, return and continue. Requires Python 3. Not a generic DAP client.
@@ -77,9 +79,10 @@ Install Git, Python 3 and OpenCode separately to use their respective tools. Com
 
 Run `npm run build` for TypeScript and Vite verification, and `cargo test --manifest-path src-tauri/Cargo.toml --lib` for native helper tests (generate Tauri icons first). The existing GitHub Actions workflow builds Windows, Linux and macOS installers. A tag is needed for a GitHub Release.
 
-Remaining milestones: full PTY and process-tree lifecycle, generic DAP/LSP, extension SDK/marketplace, native OpenCode provider and permission management, public multi-user remote authentication and actual infrastructure deployment.
+Remaining milestones: process-tree lifecycle, generic DAP/LSP, extension SDK/marketplace, native OpenCode provider and permission management, public multi-user remote authentication and actual infrastructure deployment.
 
 ## License
 
 License to be selected by the project maintainers.
+
 

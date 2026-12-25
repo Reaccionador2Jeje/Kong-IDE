@@ -1,3 +1,5 @@
+mod files;
+mod pty;
 mod tools;
 use std::{
     fs,
@@ -163,8 +165,10 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .manage(Workspace(Mutex::new(None)))
         .manage(tools::Processes::default())
-        .invoke_handler(tauri::generate_handler![set_workspace, list_workspace_files, read_workspace_file, write_workspace_file, create_workspace_file, tools::start_process, tools::poll_process, tools::send_process, tools::close_process, tools::git_action, tools::search_workspace, tools::remote_request])
+        .manage(pty::PtySessions::default())
+        .invoke_handler(tauri::generate_handler![set_workspace, list_workspace_files, read_workspace_file, write_workspace_file, create_workspace_file, tools::start_process, tools::poll_process, tools::send_process, tools::close_process, tools::git_action, tools::search_workspace, tools::remote_request, pty::pty_start, pty::pty_read, pty::pty_write, pty::pty_resize, pty::pty_close, files::make_workspace_folder, files::move_workspace_entry, files::trash_workspace_entry, files::list_workspace_trash, files::restore_workspace_trash])
         .run(tauri::generate_context!())
         .expect("error while running Kong IDE");
 }
+
 
