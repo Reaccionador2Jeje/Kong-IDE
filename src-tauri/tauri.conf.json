@@ -4,9 +4,9 @@
   "version": "0.3.0",
   "identifier": "dev.atdev.kongide",
   "build": {
-    "beforeDevCommand": "npm run dev",
+    "beforeDevCommand": "npm exec -- tauri icon src-tauri/icons/kong.svg --output src-tauri/icons && npm run dev",
     "devUrl": "http://127.0.0.1:1420",
-    "beforeBuildCommand": "npm run build",
+    "beforeBuildCommand": "npm exec -- tauri icon src-tauri/icons/kong.svg --output src-tauri/icons && npm run build",
     "frontendDist": "../dist"
   },
   "app": {
@@ -38,7 +38,7 @@
     "category": "Development",
     "shortDescription": "A powerful development workspace.",
     "longDescription": "Kong IDE is a desktop development environment with a distinctive jungle-inspired design.",
-    "copyright": "Copyright \u00a9 AtDev",
+    "copyright": "Copyright © AtDev",
     "publisher": "AtDev",
     "icon": [
       "icons/32x32.png",
